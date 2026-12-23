@@ -8,3 +8,6 @@
 /overlay/sys-notif-LED.nacp
 /overlay/sys-notif-LED.ovl
 /overlay/build/
+/products/
+/dist/
+/notification-led/

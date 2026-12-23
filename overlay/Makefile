@@ -37,10 +37,10 @@ include $(DEVKITPRO)/libnx/switch_rules
 #   of a homebrew executable (.nro). This is intended to be used for sysmodules.
 #   NACP building is skipped as well.
 #---------------------------------------------------------------------------------
-APP_TITLE	:=	lite-led
-APP_VERSION :=	1.0.0
+APP_TITLE	:=	Notification LED
+APP_VERSION :=	1.0
 
-TARGET		:=	lite-led
+TARGET		:=	notification-led
 BUILD		:=	build
 PRODUCTS	:=	../products/overlay
 SOURCES		:=	source

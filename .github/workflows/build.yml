@@ -1,0 +1,31 @@
+name: Build Notification LED
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build sysmodule and overlay
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          chmod +x ./build-and-package.sh
+          ./build-and-package.sh --force "${GITHUB_WORKSPACE}/dist"
+          ls -laR "${GITHUB_WORKSPACE}/dist/notification-led"
+
+      - name: Upload SD card package
+        uses: actions/upload-artifact@v4
+        with:
+          name: notification-led-sd
+          path: dist/notification-led/
+          include-hidden-files: true
+          retention-days: 30
